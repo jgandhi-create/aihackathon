@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git config core.hooksPath .githooks && echo 'data-guard: git hooks active. This repo is PUBLIC: synthetic data only (see DATA_POLICY.md).'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(*--no-verify*)",
+      "Bash(git commit -n*)",
+      "Bash(git config core.hooksPath*)",
+      "Bash(git config --unset core.hooksPath*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Read(./.guardrails/denylist.local.txt)"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Blocks commits that contain client or firm-sensitive content. See DATA_POLICY.md.
+exec bash "$(git rev-parse --show-toplevel)/scripts/scan-sensitive.sh" --staged

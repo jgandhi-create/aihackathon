@@ -1,0 +1,83 @@
+# ---------------------------------------------------------------
+# PUBLIC REPO: these ignores are a data-protection control.
+# Do not remove entries without the repo owner's review.
+# ---------------------------------------------------------------
+
+# Private term list (client names, people, firm). NEVER commit.
+.guardrails/denylist.local.txt
+.guardrails/*.local*
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+secrets*.json
+service-account*.json
+
+# Office documents, PDFs, email, notes, transcripts
+*.xlsx
+*.xlsm
+*.xlsb
+*.xls
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+*.msg
+*.eml
+*.pst
+*.one
+*.vtt
+*.srt
+
+# Data files: only synthetic samples in data/sample/ are allowed
+*.csv
+*.tsv
+*.parquet
+*.sqlite
+*.db
+!data/sample/*.csv
+!data/sample/*.tsv
+data/raw/
+data/private/
+exports/
+transcripts/
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Images: only screenshots of the tool on synthetic data, in docs/images/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.heic
+*.webp
+*.bmp
+*.tiff
+!docs/images/*.png
+!docs/images/*.jpg
+
+# Claude Code local files (may hold personal context)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db

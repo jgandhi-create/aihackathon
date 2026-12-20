@@ -1,0 +1,27 @@
+# =====================================================================
+# FORMAT EXAMPLE ONLY. Do not put real terms in this file.
+#
+# The real list goes in .guardrails/denylist.local.txt (git-ignored),
+# or ~/.config/aihackathon/denylist.txt so it survives re-cloning.
+# For CI, the repo owner stores the same list in the GitHub Actions
+# secret SENSITIVE_TERMS (one term per line).
+#
+# Rules: one term per line, case-insensitive, matched as whole words.
+# Lines starting with # are ignored. Add both full names and short forms.
+# =====================================================================
+
+# --- Clients: names, short names, code names, tickers ---
+Example Client Corp
+ExampleCo
+Project Bluebird
+
+# --- People: colleagues, coordinators, client contacts, experts ---
+Firstname Lastname
+Lastname
+
+# --- Our firm: name, former names, email domain, SharePoint tenant ---
+Example Firm
+examplefirm.com
+
+# --- Internal systems and vendors we should not name ---
+InternalToolName

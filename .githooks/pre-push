@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Last check before anything leaves your machine: scans the whole repo. See DATA_POLICY.md.
+exec bash "$(git rev-parse --show-toplevel)/scripts/scan-sensitive.sh" --all
