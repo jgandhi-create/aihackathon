@@ -1,0 +1,38 @@
+# Re-runs the sensitive-content scan on every push and pull request.
+# This catches anyone who committed without the local hooks. It runs AFTER
+# the push, so it detects rather than prevents; the local hooks prevent.
+# Output is redacted (CI=true) so matched text is never printed in public logs.
+name: data-guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check that the private term list is configured
+        env:
+          SENSITIVE_TERMS: ${{ secrets.SENSITIVE_TERMS }}
+        run: |
+          if [ -z "$SENSITIVE_TERMS" ]; then
+            echo "::warning::Secret SENSITIVE_TERMS is not set; client and people names are not being checked in CI."
+          fi
+
+      - name: Scan current files
+        env:
+          SENSITIVE_TERMS: ${{ secrets.SENSITIVE_TERMS }}
+        run: bash scripts/scan-sensitive.sh --all
+
+      - name: Scan full git history (private terms and secrets)
+        env:
+          SENSITIVE_TERMS: ${{ secrets.SENSITIVE_TERMS }}
+        run: bash scripts/scan-sensitive.sh --history

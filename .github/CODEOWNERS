@@ -1,0 +1,11 @@
+# Data-protection controls need the repo owner's review.
+# (Enforced once branch protection with "Require review from Code Owners" is on.)
+/DATA_POLICY.md     @jgandhi-create
+/CLAUDE.md          @jgandhi-create
+/.gitignore         @jgandhi-create
+/.gitattributes     @jgandhi-create
+/.githooks/         @jgandhi-create
+/.guardrails/       @jgandhi-create
+/scripts/           @jgandhi-create
+/.claude/           @jgandhi-create
+/.github/           @jgandhi-create
